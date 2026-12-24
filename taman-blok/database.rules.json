@@ -1,24 +1,7 @@
-{
-  "rules": {
-    "tamanblok": {
-      "world": {
-        ".read": "auth != null",
-        "$chunk": {
-          ".validate": "$chunk.matches(/^c[0-9]+_[0-9]+$/)",
-          "e": {
-            "$cell": {
-              ".write": "auth != null",
-              ".validate": "$cell.matches(/^p[0-9]+_[0-9]+_[0-9]+$/) && newData.child('0').isNumber() && newData.child('1').isNumber()"
-            }
-          }
-        }
-      },
-      "presence": {
-        ".read": "auth != null",
-        "$uid": {
-          ".write": "auth != null && auth.uid === $uid"
-        }
-      }
-    }
-  }
-}
+{"rules":{"tamanblok":{
+ "world":{".read":"auth != null","$chunk":{"e":{"$cell":{".write":"auth != null",
+  ".validate":"newData.child('0').isNumber() && newData.child('1').isNumber()"}}}},
+ "presence":{".read":"auth != null","$uid":{".write":"auth != null && auth.uid === $uid"}},
+ "names":{".read":"auth != null","$name":{".write":"auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && (!data.exists() || data.val() === auth.uid) && (!newData.exists() || newData.val() === auth.uid)"}},
+ "owners":{"$uid":{".read":"auth != null && auth.uid === $uid",".write":"auth != null && auth.uid === $uid"}}
+}}}
