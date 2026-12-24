@@ -9,5 +9,6 @@
  "dm":{"$to":{".read":"auth != null && auth.uid === $to","$id":{".write":"auth != null && !data.exists() && newData.child('u').val() === auth.uid",
   ".validate":"newData.child('m').isString() && newData.child('m').val().length <= 120 && newData.child('n').isString() && newData.child('n').val().length <= 16"}}},
  "scores":{".read":"auth != null",".indexOn":["p"],"$uid":{".write":"auth != null && auth.uid === $uid",
-  ".validate":"newData.child('p').isNumber() && newData.child('p').val() >= 0 && newData.child('n').isString() && newData.child('n').val().length <= 16 && (data.exists() ? newData.child('p').val() <= data.child('p').val() + 300 : newData.child('p').val() <= 3000)"}}
+  ".validate":"newData.child('p').isNumber() && newData.child('p').val() >= 0 && newData.child('n').isString() && newData.child('n').val().length <= 16 && (data.exists() ? newData.child('p').val() <= data.child('p').val() + 300 : newData.child('p').val() <= 3000)"}},
+ "inv":{"$uid":{".read":"auth != null && auth.uid === $uid",".write":"auth != null && auth.uid === $uid"}}
 }}}
