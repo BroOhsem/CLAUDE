@@ -7,5 +7,6 @@ window.TB_FIREBASE = {
   storageBucket: "taman-blok.firebasestorage.app",
   messagingSenderId: "762129574308",
   appId: "1:762129574308:web:b50f8715c6653360fa7931",
-  admins: []
+  admins: ["atavader@gmail.com"],
+  gmName: "BroOhsem"
 };

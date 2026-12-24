@@ -2,6 +2,10 @@
  "world":{".read":"auth != null","$chunk":{"e":{"$cell":{".write":"auth != null",
   ".validate":"newData.child('0').isNumber() && newData.child('1').isNumber()"}}}},
  "presence":{".read":"auth != null","$uid":{".write":"auth != null && auth.uid === $uid"}},
- "names":{".read":"auth != null","$name":{".write":"auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && (!data.exists() || data.val() === auth.uid) && (!newData.exists() || newData.val() === auth.uid)"}},
- "owners":{"$uid":{".read":"auth != null && auth.uid === $uid",".write":"auth != null && auth.uid === $uid"}}
+ "names":{".read":"auth != null","$name":{".write":"auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && ($name !== 'broohsem' || auth.token.email === 'atavader@gmail.com') && (!data.exists() || data.val() === auth.uid) && (!newData.exists() || newData.val() === auth.uid)"}},
+ "owners":{"$uid":{".read":"auth != null && auth.uid === $uid",".write":"auth != null && auth.uid === $uid"}},
+ "chat":{".read":"auth != null","$id":{".write":"auth != null && !data.exists() && newData.child('u').val() === auth.uid",
+  ".validate":"newData.child('m').isString() && newData.child('m').val().length <= 120 && newData.child('n').isString() && newData.child('n').val().length <= 16"}},
+ "dm":{"$to":{".read":"auth != null && auth.uid === $to","$id":{".write":"auth != null && !data.exists() && newData.child('u').val() === auth.uid",
+  ".validate":"newData.child('m').isString() && newData.child('m').val().length <= 120 && newData.child('n').isString() && newData.child('n').val().length <= 16"}}}
 }}}
